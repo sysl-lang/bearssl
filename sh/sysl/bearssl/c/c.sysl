@@ -268,90 +268,90 @@ extern "br_sha512_vtable" sha512_vtable: HashClass
 // `br_sha256_update` and `br_sha512_update` are macros for the 224 and 384 functions, which share
 // their compression function, so those are the symbols.
 extern "br_sha1_init" sha1_init(ctx: *HashCtx)
-extern "br_sha1_update" sha1_update(ctx: *HashCtx, data: *u8, len: usize)
+extern "br_sha1_update" sha1_update(ctx: *HashCtx, data: *const u8, len: usize)
 extern "br_sha1_out" sha1_out(ctx: *HashCtx, out: *u8)
 extern "br_sha224_init" sha224_init(ctx: *HashCtx)
-extern "br_sha224_update" sha224_update(ctx: *HashCtx, data: *u8, len: usize)
+extern "br_sha224_update" sha224_update(ctx: *HashCtx, data: *const u8, len: usize)
 extern "br_sha224_out" sha224_out(ctx: *HashCtx, out: *u8)
 extern "br_sha256_init" sha256_init(ctx: *HashCtx)
 extern "br_sha256_out" sha256_out(ctx: *HashCtx, out: *u8)
 extern "br_sha384_init" sha384_init(ctx: *HashCtx)
-extern "br_sha384_update" sha384_update(ctx: *HashCtx, data: *u8, len: usize)
+extern "br_sha384_update" sha384_update(ctx: *HashCtx, data: *const u8, len: usize)
 extern "br_sha384_out" sha384_out(ctx: *HashCtx, out: *u8)
 extern "br_sha512_init" sha512_init(ctx: *HashCtx)
 extern "br_sha512_out" sha512_out(ctx: *HashCtx, out: *u8)
 
 // -- HMAC and HKDF ----------------------------------------------------------------------------------
 
-extern "br_hmac_key_init" hmac_key_init(kc: *HmacKey, digest: *HashClass, key: *u8, key_len: usize)
-extern "br_hmac_init" hmac_init(ctx: *Hmac, kc: *HmacKey, out_len: usize)
-extern "br_hmac_update" hmac_update(ctx: *Hmac, data: *u8, len: usize)
-extern "br_hmac_out" hmac_out(ctx: *Hmac, out: *u8) -> usize
+extern "br_hmac_key_init" hmac_key_init(kc: *HmacKey, digest: *const HashClass, key: *const u8, key_len: usize)
+extern "br_hmac_init" hmac_init(ctx: *Hmac, kc: *const HmacKey, out_len: usize)
+extern "br_hmac_update" hmac_update(ctx: *Hmac, data: *const u8, len: usize)
+extern "br_hmac_out" hmac_out(ctx: *const Hmac, out: *u8) -> usize
 
-extern "br_hkdf_init" hkdf_init(hc: *Hkdf, digest: *HashClass, salt: *u8, salt_len: usize)
-extern "br_hkdf_inject" hkdf_inject(hc: *Hkdf, ikm: *u8, ikm_len: usize)
+extern "br_hkdf_init" hkdf_init(hc: *Hkdf, digest: *const HashClass, salt: *const u8, salt_len: usize)
+extern "br_hkdf_inject" hkdf_inject(hc: *Hkdf, ikm: *const u8, ikm_len: usize)
 extern "br_hkdf_flip" hkdf_flip(hc: *Hkdf)
-extern "br_hkdf_produce" hkdf_produce(hc: *Hkdf, info: *u8, info_len: usize, out: *u8, out_len: usize) -> usize
+extern "br_hkdf_produce" hkdf_produce(hc: *Hkdf, info: *const u8, info_len: usize, out: *u8, out_len: usize) -> usize
 
 // -- a deterministic random generator (HMAC_DRBG, NIST SP 800-90A) ----------------------------------
 
-extern "br_hmac_drbg_init" hmac_drbg_init(ctx: *Drbg, digest: *HashClass, seed: *u8, seed_len: usize)
+extern "br_hmac_drbg_init" hmac_drbg_init(ctx: *Drbg, digest: *const HashClass, seed: *const u8, seed_len: usize)
 extern "br_hmac_drbg_generate" hmac_drbg_generate(ctx: *Drbg, out: *u8, len: usize)
-extern "br_hmac_drbg_update" hmac_drbg_update(ctx: *Drbg, seed: *u8, seed_len: usize)
+extern "br_hmac_drbg_update" hmac_drbg_update(ctx: *Drbg, seed: *const u8, seed_len: usize)
 
 // -- AEAD -------------------------------------------------------------------------------------------
 
 extern "br_aes_ct_ctr_vtable" aes_ct_ctr_vtable: CtrClass
-extern "br_aes_ct_ctr_init" aes_ct_ctr_init(ctx: *AesCtr, key: *u8, len: usize)
-extern "br_ghash_ctmul" ghash_ctmul(y: *u8, h: *u8, data: *u8, len: usize)
-extern "br_gcm_init" gcm_init(ctx: *Gcm, bctx: **CtrClass, gh: *extern(*u8, *u8, *u8, usize) -> unit)
-extern "br_gcm_reset" gcm_reset(ctx: *Gcm, iv: *u8, len: usize)
-extern "br_gcm_aad_inject" gcm_aad_inject(ctx: *Gcm, data: *u8, len: usize)
+extern "br_aes_ct_ctr_init" aes_ct_ctr_init(ctx: *AesCtr, key: *const u8, len: usize)
+extern "br_ghash_ctmul" ghash_ctmul(y: *u8, h: *const u8, data: *const u8, len: usize)
+extern "br_gcm_init" gcm_init(ctx: *Gcm, bctx: **CtrClass, gh: *extern(*u8, *const u8, *const u8, usize) -> unit)
+extern "br_gcm_reset" gcm_reset(ctx: *Gcm, iv: *const u8, len: usize)
+extern "br_gcm_aad_inject" gcm_aad_inject(ctx: *Gcm, data: *const u8, len: usize)
 extern "br_gcm_flip" gcm_flip(ctx: *Gcm)
 extern "br_gcm_run" gcm_run(ctx: *Gcm, encrypt: i32, data: *u8, len: usize)
 extern "br_gcm_get_tag" gcm_get_tag(ctx: *Gcm, tag: *u8)
-extern "br_gcm_check_tag" gcm_check_tag(ctx: *Gcm, tag: *u8) -> u32
+extern "br_gcm_check_tag" gcm_check_tag(ctx: *Gcm, tag: *const u8) -> u32
 
-extern "br_chacha20_ct_run" chacha20_ct_run(key: *u8, iv: *u8, cc: u32, data: *u8, len: usize) -> u32
-extern "br_poly1305_ctmul_run" poly1305_ctmul_run(key: *u8, iv: *u8, data: *u8, len: usize, aad: *u8,
-                                                  aad_len: usize, tag: *u8,
-                                                  ichacha: *extern(*u8, *u8, u32, *u8, usize) -> u32,
+extern "br_chacha20_ct_run" chacha20_ct_run(key: *const u8, iv: *const u8, cc: u32, data: *u8, len: usize) -> u32
+extern "br_poly1305_ctmul_run" poly1305_ctmul_run(key: *const u8, iv: *const u8, data: *u8, len: usize,
+                                                  aad: *const u8, aad_len: usize, tag: *u8,
+                                                  ichacha: *extern(*const u8, *const u8, u32, *u8, usize) -> u32,
                                                   encrypt: i32)
 
 // -- elliptic curves and ECDSA ----------------------------------------------------------------------
 
 extern "br_ec_all_m31" ec_all_m31: EcImpl
-extern "br_ec_keygen" ec_keygen(rng: **u8, curves: *EcImpl, sk: *EcPrivate, kbuf: *u8, curve: i32) -> usize
-extern "br_ec_compute_pub" ec_compute_pub(curves: *EcImpl, pk: *EcPublic, kbuf: *u8, sk: *EcPrivate) -> usize
-extern "br_ecdsa_i31_sign_raw" ecdsa_sign_raw(curves: *EcImpl, hf: *HashClass, hash: *u8, sk: *EcPrivate, sig: *u8) -> usize
-extern "br_ecdsa_i31_vrfy_raw" ecdsa_vrfy_raw(curves: *EcImpl, hash: *u8, hash_len: usize, pk: *EcPublic, sig: *u8, sig_len: usize) -> u32
-extern "br_ecdsa_i31_vrfy_asn1" ecdsa_vrfy_asn1(curves: *EcImpl, hash: *u8, hash_len: usize, pk: *EcPublic, sig: *u8, sig_len: usize) -> u32
+extern "br_ec_keygen" ec_keygen(rng: **u8, curves: *const EcImpl, sk: *EcPrivate, kbuf: *u8, curve: i32) -> usize
+extern "br_ec_compute_pub" ec_compute_pub(curves: *const EcImpl, pk: *EcPublic, kbuf: *u8, sk: *const EcPrivate) -> usize
+extern "br_ecdsa_i31_sign_raw" ecdsa_sign_raw(curves: *const EcImpl, hf: *const HashClass, hash: *const u8, sk: *const EcPrivate, sig: *u8) -> usize
+extern "br_ecdsa_i31_vrfy_raw" ecdsa_vrfy_raw(curves: *const EcImpl, hash: *const u8, hash_len: usize, pk: *const EcPublic, sig: *const u8, sig_len: usize) -> u32
+extern "br_ecdsa_i31_vrfy_asn1" ecdsa_vrfy_asn1(curves: *const EcImpl, hash: *const u8, hash_len: usize, pk: *const EcPublic, sig: *const u8, sig_len: usize) -> u32
 extern "br_ecdsa_raw_to_asn1" ecdsa_raw_to_asn1(sig: *u8, sig_len: usize) -> usize
 
 // -- RSA --------------------------------------------------------------------------------------------
 
-extern "br_rsa_i31_pkcs1_sign" rsa_pkcs1_sign(hash_oid: *u8, hash: *u8, hash_len: usize, sk: *RsaPrivate, x: *u8) -> u32
-extern "br_rsa_i31_pkcs1_vrfy" rsa_pkcs1_vrfy(x: *u8, xlen: usize, hash_oid: *u8, hash_len: usize, pk: *RsaPublic, hash_out: *u8) -> u32
-extern "br_rsa_i31_compute_modulus" rsa_compute_modulus(n: *u8, sk: *RsaPrivate) -> usize
-extern "br_rsa_i31_compute_pubexp" rsa_compute_pubexp(sk: *RsaPrivate) -> u32
+extern "br_rsa_i31_pkcs1_sign" rsa_pkcs1_sign(hash_oid: *const u8, hash: *const u8, hash_len: usize, sk: *const RsaPrivate, x: *u8) -> u32
+extern "br_rsa_i31_pkcs1_vrfy" rsa_pkcs1_vrfy(x: *const u8, xlen: usize, hash_oid: *const u8, hash_len: usize, pk: *const RsaPublic, hash_out: *u8) -> u32
+extern "br_rsa_i31_compute_modulus" rsa_compute_modulus(n: *u8, sk: *const RsaPrivate) -> usize
+extern "br_rsa_i31_compute_pubexp" rsa_compute_pubexp(sk: *const RsaPrivate) -> u32
 
 // -- PEM, certificates and private keys -------------------------------------------------------------
 
 extern "br_pem_decoder_init" pem_decoder_init(ctx: *PemDecoder)
-extern "br_pem_decoder_push" pem_decoder_push(ctx: *PemDecoder, data: *u8, len: usize) -> usize
+extern "br_pem_decoder_push" pem_decoder_push(ctx: *PemDecoder, data: *const u8, len: usize) -> usize
 extern "br_pem_decoder_event" pem_decoder_event(ctx: *PemDecoder) -> i32
 extern "sysl_br_pem_decoder_setdest" pem_decoder_setdest(ctx: *PemDecoder, dest: *extern(*u8, *u8, usize) -> unit, dest_ctx: *u8)
 extern "sysl_br_pem_decoder_name" pem_decoder_name(ctx: *PemDecoder) -> *u8
 
 extern "br_x509_decoder_init" x509_decoder_init(ctx: *X509Decoder, append_dn: *extern(*u8, *u8, usize) -> unit,append_dn_ctx: *u8)
-extern "br_x509_decoder_push" x509_decoder_push(ctx: *X509Decoder, data: *u8, len: usize)
+extern "br_x509_decoder_push" x509_decoder_push(ctx: *X509Decoder, data: *const u8, len: usize)
 extern "sysl_br_x509_decoder_get_pkey" x509_decoder_get_pkey(ctx: *X509Decoder) -> *Pkey
 extern "sysl_br_x509_decoder_last_error" x509_decoder_last_error(ctx: *X509Decoder) -> i32
 extern "sysl_br_x509_decoder_is_ca" x509_decoder_is_ca(ctx: *X509Decoder) -> i32
 extern "sysl_br_x509_decoder_signer_key_type" x509_decoder_signer_key_type(ctx: *X509Decoder) -> i32
 
 extern "br_skey_decoder_init" skey_decoder_init(ctx: *SkeyDecoder)
-extern "br_skey_decoder_push" skey_decoder_push(ctx: *SkeyDecoder, data: *u8, len: usize)
+extern "br_skey_decoder_push" skey_decoder_push(ctx: *SkeyDecoder, data: *const u8, len: usize)
 extern "sysl_br_skey_decoder_last_error" skey_decoder_last_error(ctx: *SkeyDecoder) -> i32
 extern "sysl_br_skey_decoder_key_type" skey_decoder_key_type(ctx: *SkeyDecoder) -> i32
 extern "sysl_br_skey_decoder_get_rsa" skey_decoder_get_rsa(ctx: *SkeyDecoder) -> *RsaPrivate
@@ -361,16 +361,16 @@ extern "sysl_br_x509_minimal_set_time" x509_minimal_set_time(ctx: *X509Minimal, 
 
 // -- the TLS engine ---------------------------------------------------------------------------------
 
-extern "br_ssl_client_init_full" ssl_client_init_full(cc: *ClientCtx, xc: *X509Minimal, anchors: *TrustAnchor, count: usize)
-extern "br_ssl_client_reset" ssl_client_reset(cc: *ClientCtx, server_name: *u8, resume: i32) -> i32
-extern "br_ssl_server_init_full_rsa" ssl_server_init_full_rsa(cc: *ServerCtx, chain: *Certificate, chain_len: usize, sk: *RsaPrivate)
-extern "br_ssl_server_init_full_ec" ssl_server_init_full_ec(cc: *ServerCtx, chain: *Certificate, chain_len: usize,
-                                                            issuer_key_type: u32, sk: *EcPrivate)
+extern "br_ssl_client_init_full" ssl_client_init_full(cc: *ClientCtx, xc: *X509Minimal, anchors: *const TrustAnchor, count: usize)
+extern "br_ssl_client_reset" ssl_client_reset(cc: *ClientCtx, server_name: *const u8, resume: i32) -> i32
+extern "br_ssl_server_init_full_rsa" ssl_server_init_full_rsa(cc: *ServerCtx, chain: *const Certificate, chain_len: usize, sk: *const RsaPrivate)
+extern "br_ssl_server_init_full_ec" ssl_server_init_full_ec(cc: *ServerCtx, chain: *const Certificate, chain_len: usize,
+                                                            issuer_key_type: u32, sk: *const EcPrivate)
 extern "br_ssl_server_reset" ssl_server_reset(cc: *ServerCtx) -> i32
 
 extern "br_ssl_engine_set_buffer" engine_set_buffer(cc: *Engine, buf: *u8, len: usize, bidi: i32)
-extern "br_ssl_engine_set_suites" engine_set_suites(cc: *Engine, suites: *u16, count: usize)
-extern "br_ssl_engine_inject_entropy" engine_inject_entropy(cc: *Engine, data: *u8, len: usize)
+extern "br_ssl_engine_set_suites" engine_set_suites(cc: *Engine, suites: *const u16, count: usize)
+extern "br_ssl_engine_inject_entropy" engine_inject_entropy(cc: *Engine, data: *const u8, len: usize)
 extern "br_ssl_engine_current_state" engine_current_state(cc: *Engine) -> u32
 extern "br_ssl_engine_sendapp_buf" engine_sendapp_buf(cc: *Engine, len: *usize) -> *u8
 extern "br_ssl_engine_sendapp_ack" engine_sendapp_ack(cc: *Engine, len: usize)

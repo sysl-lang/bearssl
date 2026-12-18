@@ -5,15 +5,15 @@
 // This is the block a consumer writes to reach it:
 //
 //     dependencies {
-//       bearssl { git = "github.com/sysl-lang/bearssl", version = "0.1.4" }
+//       bearssl { git = "github.com/sysl-lang/bearssl", version = "0.1.5" }
 //     }
 //
 // The module is `sh.sysl.bearssl`.
 
 package {
   name    = "bearssl"
-  version = "0.1.4"
-  sysl    = "0.6.0"
+  version = "0.1.5"
+  sysl    = "0.21.0"
 }
 
 // On a board there is no libc, so cstd supplies one; where the machine has a libc the dependency is dropped.
